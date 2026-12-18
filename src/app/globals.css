@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #07070b;
+  --bg-elevated: #0d0d14;
+  --fg-primary: #f6f7fb;
+  --fg-muted: #989cb0;
+
+  /* Active drink theme (updated cleanly on drink selection) */
+  --accent: #00f0ff;
+  --accent-secondary: #38bdf8;
+  --accent-rgb: 0, 240, 255;
+  --accent-secondary-rgb: 56, 189, 248;
+
+  /* Emil Kowalski custom easing tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-display: var(--font-syne), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--fg-primary);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-display: var(--font-display);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--fg-primary);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  overscroll-behavior: none;
+}
+
+/* Mobile-native control ergonomics (never apply user-select: none to body copy) */
+button,
+a,
+[role="button"],
+.control-chip {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"],
+.control-chip {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+/* Apple-grade optical display typography */
+.display-hero {
+  font-family: var(--font-display);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-optical-sizing: auto;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  line-height: 0.98;
+  letter-spacing: -0.028em;
+  font-optical-sizing: auto;
+}
+
+.tech-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Translucent glassmorphic materials with light-catching top rim */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 23, 34, 0.72) 0%,
+    rgba(11, 11, 18, 0.78) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.75);
+}
+
+.glass-pill {
+  background: rgba(13, 13, 20, 0.68);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Tactile button response — Emil Kowalski 100-160ms ease-out + scale(0.97) */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Pointer-gated hover lifts so touch devices never suffer sticky hover */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .hover-lift:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Clip-path reveal utility (compositor-friendly) */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  transition:
+    clip-path 520ms var(--ease-out),
+    opacity 380ms var(--ease-out);
+}
+
+.clip-reveal[data-visible="true"] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+/* Smooth blur crossfade bridge for spec swaps */
+.spec-crossfade {
+  transition:
+    opacity 220ms var(--ease-out),
+    filter 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.spec-crossfade[data-switching="true"] {
+  opacity: 0.65;
+  filter: blur(2px);
+  transform: scale(0.99);
+}
+
+/* Flavor bar scaleX GPU animation (never animate width) */
+.flavor-bar-fill {
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-out), background-color 240ms ease;
+}
+
+/* Subtle dot-grid backdrop inspired by Nothing / Cyberpunk telemetry */
+.bg-tech-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* Accessibility: Reduced transparency & high contrast */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-pill {
+    background: #0d0d14;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass-panel,
+  .glass-pill {
+    background: #09090f;
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+}
+
+/* Accessibility: Reduced motion — gentler opacity transitions, zero movement */
+@media (prefers-reduced-motion: reduce) {
+  .clip-reveal {
+    clip-path: none;
+    transition: opacity 200ms ease;
+  }
+
+  .spec-crossfade[data-switching="true"] {
+    filter: none;
+    transform: none;
+  }
+
+  .hover-lift:hover {
+    transform: none;
+  }
+
+  .pressable:active {
+    transform: none;
+  }
+}
